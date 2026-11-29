@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asistencia v2.0 - Protección Civil Tonatico</title>
+  <title>Asistencias PCGIRyB Tonatico</title>
+
+  <!-- Configuración PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#e66000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Asistencias PC">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
   <style>
     body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 16px; color: #222; }
     .card { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
@@ -13,6 +24,7 @@
     .header h1 { margin: 0; font-size: 16px; letter-spacing: 0.5px; }
     .header p { margin: 6px 0 0; font-size: 12px; opacity: 0.95; }
     .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 12px; font-size: 11px; margin-top: 6px; font-weight: bold; }
+    .btn-instalar { display: none; width: calc(100% - 40px); margin: 14px 20px 0; padding: 11px; background: #1e293b; color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
     .body { padding: 20px; }
     .turnos { display: flex; gap: 10px; margin-bottom: 16px; }
     .btn-turno { flex: 1; padding: 13px; border: 2px solid #ddd; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; background: #fff; transition: 0.2s; }
@@ -79,6 +91,8 @@
       <span class="badge">Versión 2.0</span>
     </div>
 
+    <button type="button" id="btnInstalar" class="btn-instalar">Instalar App en este celular</button>
+
     <div class="body">
       <label>1. Selecciona tu turno:</label>
       <div class="turnos">
@@ -113,7 +127,7 @@
       <div class="docs">
         <div class="docs-titulo">Documentación y Normatividad Interna</div>
         <div class="docs-grid">
-                    <a class="doc-link" href="https://drive.google.com/file/d/1hcu7damFk7PGB-fO0qlVCOG4m4zQ-eYZ/view?usp=sharing" target="_blank" rel="noopener">Manual de Procedimientos</a>
+          <a class="doc-link" href="https://drive.google.com/file/d/1hcu7damFk7PGB-fO0qlVCOG4m4zQ-eYZ/view?usp=sharing" target="_blank" rel="noopener">Manual de Procedimientos</a>
           <a class="doc-link" href="https://drive.google.com/file/d/1Np2KhefkRLJawWwbkbtbWSBxztB0ByJ_/view?usp=sharing" target="_blank" rel="noopener">Reglamento Interno</a>
         </div>
       </div>
@@ -124,6 +138,33 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFGGYWqbN_6osUOR4vWbUt_HD2barW0Bl7wL5Z8s6E68uNHeDEakvLkWxjQXrlD7ng3g/exec';
     let catalogo = { Rojo: [], Azul: [] };
     let turnoActual = '';
+    let deferredPrompt = null;
+
+    // Registro de Service Worker (PWA)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Botón nativo de instalación PWA
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('btnInstalar');
+      btn.style.display = 'block';
+      btn.onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btn.style.display = 'none';
+      };
+    });
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('btnInstalar').style.display = 'none';
+    });
 
     // Cargar personal desde Google Sheets al abrir la página
     fetch(API_URL)

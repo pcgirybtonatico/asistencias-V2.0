@@ -1,0 +1,37 @@
+{
+  "id": "/asistencias-V2.0/",
+  "name": "Asistencias PCGIRyB Tonatico",
+  "short_name": "Asistencias PC",
+  "description": "Sistema Interno de Registro de Asistencia 48x48 - Coordinación Municipal de Protección Civil y Bomberos Tonatico",
+  "start_url": "/asistencias-V2.0/",
+  "scope": "/asistencias-V2.0/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f8",
+  "theme_color": "#e66000",
+  "lang": "es-MX",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
