@@ -7,7 +7,7 @@
 
   <!-- Configuración PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0F294A">
+  <meta name="theme-color" content="#0B1F3A">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,20 +15,20 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
 
-  <!-- Tipografía moderna con fallback rápido de sistema -->
+  <!-- Tipografía moderna con fallback de sistema -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================================
        VARIABLES INSTITUCIONALES — PROTECCIÓN CIVIL Y BOMBEROS TONATICO
        ========================================================================= */
     :root {
-      --pc-navy-950: #081426;
-      --pc-navy-900: #0A192F;
-      --pc-navy-800: #0F294A;
-      --pc-navy-700: #163861;
+      --pc-navy-950: #071426;
+      --pc-navy-900: #0B1F3A;
+      --pc-navy-800: #102A4C;
+      --pc-navy-700: #173A66;
       --pc-orange-600: #EA580C;
       --pc-orange-500: #F97316;
       --pc-orange-100: #FFEDD5;
@@ -43,11 +43,10 @@
       --pc-red-end: #DC2626;
       --pc-blue-start: #1D4ED8;
       --pc-blue-end: #2563EB;
-      --pc-green-start: #15803D;
-      --pc-green-end: #16A34A;
+      --pc-green-start: #059669;
+      --pc-green-end: #10B981;
       --radius-card: 22px;
       --radius-md: 14px;
-      --radius-sm: 10px;
       --shadow-card: 0 24px 60px rgba(3, 10, 24, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
@@ -63,8 +62,8 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(160deg, var(--pc-navy-950) 0%, #0C1E38 50%, #0F2440 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--pc-navy-950) 0%, var(--pc-navy-900) 50%, var(--pc-navy-800) 100%);
       color: var(--pc-text-main);
       padding: 16px 12px 28px;
       position: relative;
@@ -80,7 +79,7 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      filter: blur(70px);
+      filter: blur(72px);
     }
 
     body::before {
@@ -116,7 +115,7 @@
       box-shadow: var(--shadow-card);
     }
 
-    /* Barra de logotipo institucional */
+    /* Barra superior blanca con logotipo oficial */
     .logo-bar {
       background: #FFFFFF;
       padding: 14px 18px 12px;
@@ -134,7 +133,7 @@
       object-fit: contain;
     }
 
-    /* Franja bipartita naranja seguridad + azul marino */
+    /* Franja institucional naranja seguridad + azul marino */
     .pc-accent-bar {
       height: 5px;
       width: 100%;
@@ -155,7 +154,7 @@
        ENCABEZADO HERO INSTITUCIONAL
        ========================================================================= */
     .hero {
-      background: linear-gradient(135deg, #0B1F3A 0%, #112D52 55%, #163861 100%);
+      background: linear-gradient(135deg, var(--pc-navy-900) 0%, var(--pc-navy-800) 58%, var(--pc-navy-700) 100%);
       color: #FFFFFF;
       padding: 20px 20px 22px;
       position: relative;
@@ -163,14 +162,14 @@
       text-align: center;
     }
 
-    /* Marca de agua sutil del triángulo de Protección Civil */
+    /* Marca de agua geométrica sutil de Protección Civil */
     .hero-watermark {
       position: absolute;
       right: -22px;
       top: -18px;
       width: 150px;
       height: 150px;
-      opacity: 0.08;
+      opacity: 0.09;
       pointer-events: none;
     }
 
@@ -219,8 +218,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(234, 88, 12, 0.22);
-      border: 1px solid rgba(249, 115, 22, 0.55);
+      background: rgba(234, 88, 12, 0.24);
+      border: 1px solid rgba(249, 115, 22, 0.6);
       color: #FFEDD5;
       padding: 5px 11px;
       border-radius: 999px;
@@ -232,7 +231,7 @@
     }
 
     .pill-version:hover {
-      background: rgba(234, 88, 12, 0.35);
+      background: rgba(234, 88, 12, 0.38);
     }
 
     .pill-version:active {
@@ -244,7 +243,7 @@
       align-items: center;
       gap: 7px;
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #F1F5F9;
       padding: 5px 11px;
       border-radius: 999px;
@@ -286,16 +285,16 @@
       text-decoration: none;
       padding: 13px 14px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #0F294A 0%, #0A192F 100%);
+      background: linear-gradient(135deg, var(--pc-navy-800) 0%, var(--pc-navy-900) 100%);
       border: 1.5px solid var(--pc-orange-500);
       color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.18);
+      box-shadow: 0 8px 20px rgba(11, 31, 58, 0.2);
       transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .apk-banner:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.22);
+      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.24);
       border-color: #FB923C;
     }
 
@@ -494,7 +493,7 @@
       display: inline-flex;
     }
 
-    /* Botón sutil de reintentar carga de personal */
+    /* Botón de reintentar carga de personal */
     .btn-retry {
       display: none;
       align-items: center;
@@ -681,15 +680,15 @@
 
     .btn-entrada {
       background: linear-gradient(135deg, var(--pc-green-start), var(--pc-green-end));
-      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
     }
 
     .btn-entrada:hover:not(:disabled) {
-      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.38);
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.38);
     }
 
     .btn-salida {
-      background: linear-gradient(135deg, #1E293B, #334155);
+      background: linear-gradient(135deg, var(--pc-navy-900), #334155);
       box-shadow: 0 8px 18px rgba(15, 23, 42, 0.25);
     }
 
@@ -852,7 +851,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(8, 20, 38, 0.72);
+      background: rgba(7, 20, 38, 0.74);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -1026,12 +1025,6 @@
             </span>
             <span><strong>Normatividad a la mano:</strong> Acceso directo al Manual de Procedimientos y Reglamento Interno.</span>
           </li>
-          <li>
-            <span class="modal-feat-icon" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </span>
-            <span><strong>App Android (APK):</strong> Descarga directa disponible desde la pantalla principal.</span>
-          </li>
         </ul>
         <button type="button" class="btn-modal" onclick="cerrarModal()">Entendido, continuar</button>
       </div>
@@ -1042,7 +1035,7 @@
   <main class="app-shell">
     <div class="card">
 
-      <!-- Barra superior de logotipo institucional -->
+      <!-- Barra superior blanca con logotipo institucional -->
       <div class="logo-bar">
         <img
           src="https://lh3.googleusercontent.com/d/1qkrjkasJRwoC7-fHAM3OK76iWiBSPv2h"
@@ -1059,7 +1052,7 @@
 
       <!-- Encabezado Hero -->
       <header class="hero">
-        <!-- Emblema geométrico sutil de Protección Civil (triángulo inscrito) -->
+        <!-- Marca de agua geométrica del triángulo de Protección Civil -->
         <svg class="hero-watermark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="60" cy="60" r="54" stroke="#F97316" stroke-width="6"/>
           <polygon points="60,18 98,86 22,86" stroke="#FFFFFF" stroke-width="6" fill="none"/>
@@ -1070,7 +1063,7 @@
           <span>Control Operativo Digital</span>
         </div>
         <h1>PROTECCIÓN CIVIL Y BOMBEROS TONATICO</h1>
-        <p>Sistema Interno de Registro de Asistencia (48×48)</p>
+        <p>Sistema Interno de Registro de Asistencia (48x48)</p>
 
         <div class="status-pills">
           <button type="button" class="pill-version" onclick="abrirModal()" title="Ver novedades de la Versión 2.0">
@@ -1089,7 +1082,7 @@
       <section class="install-zone" aria-label="Descarga de aplicación">
         <a
           class="apk-banner"
-          href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view?usp=sharing"
+          href="https://drive.google.com/file/d/1MHTQKAtgMhilj1kUQBzgI74vZ9bF1tO6/view?usp=drivesdk"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -1101,7 +1094,7 @@
           </span>
           <span class="apk-text">
             <span class="apk-title">Descargar App Android (APK)</span>
-            <span class="apk-sub">Instala el sistema de asistencias en tu celular</span>
+            <span class="apk-sub">Instala el sistema directo en tu celular</span>
           </span>
           <span class="apk-arrow" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
