@@ -1167,12 +1167,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFGGYWqbN_6osUOR4vWbUt_HD2barW0Bl7wL5Z8s6E68uNHeDEakvLkWxjQXrlD7ng3g/exec';
-    const PERSONAL_ADMIN_BASE = [
-      'OMAR ACOSTA GUADARRAMA',
-      'ENRIQUE LÓPEZ SISNEROS',
-      'REINA AYALA GARCIA'
-    ];
-    let catalogo = { Rojo: [], Azul: [], Administrativo: [...PERSONAL_ADMIN_BASE] };
+    let catalogo = { Rojo: [], Azul: [], Administrativo: [] };
     let turnoActual = '';
     let deferredPrompt = null;
 
@@ -1237,12 +1232,10 @@
         .then(r => r.json())
         .then(data => {
           if (data.ok) {
-            const adminApi = Array.isArray(data.personal.Administrativo) ? data.personal.Administrativo : [];
-            const adminUnificado = Array.from(new Set([...adminApi, ...PERSONAL_ADMIN_BASE]));
             catalogo = {
               Rojo: data.personal.Rojo || [],
               Azul: data.personal.Azul || [],
-              Administrativo: adminUnificado
+              Administrativo: data.personal.Administrativo || []
             };
             if (turnoActual) {
               seleccionarTurno(turnoActual);
