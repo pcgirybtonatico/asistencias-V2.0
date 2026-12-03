@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Asistencias PCGIRyB Tonatico</title>
 
-  <!-- Configuración PWA exacta -->
+  <!-- Configuración PWA -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0B1F3A">
   <meta name="mobile-web-app-capable" content="yes">
@@ -15,16 +15,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
 
-  <!-- Tipografía moderna Inter con respaldo nativo del sistema -->
+  <!-- Tipografía moderna con fallback de sistema -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* =========================================================================
-       VARIABLES INSTITUCIONALES — PROTECCIÓN CIVIL, GESTIÓN INTEGRAL DEL RIESGO
-       Y BOMBEROS DE TONATICO
-       ========================================================================= */
     :root {
       --pc-navy-950: #071426;
       --pc-navy-900: #0B1F3A;
@@ -42,7 +38,6 @@
       --pc-text-soft: #64748B;
       --pc-red-start: #B91C1C;
       --pc-red-end: #DC2626;
-      --pc-alert-red: #C62828;
       --pc-blue-start: #1D4ED8;
       --pc-blue-end: #2563EB;
       --pc-green-start: #059669;
@@ -73,7 +68,6 @@
       line-height: 1.45;
     }
 
-    /* Resplandores ambientales sutiles de fondo */
     body::before,
     body::after {
       content: '';
@@ -100,9 +94,6 @@
       background: rgba(37, 99, 235, 0.22);
     }
 
-    /* =========================================================================
-       TARJETA PRINCIPAL ELEVADA
-       ========================================================================= */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -117,7 +108,6 @@
       box-shadow: var(--shadow-card);
     }
 
-    /* Barra superior blanca con logotipo oficial */
     .logo-bar {
       background: #FFFFFF;
       padding: 14px 18px 12px;
@@ -133,10 +123,8 @@
       display: block;
       margin: 0 auto;
       object-fit: contain;
-      border-radius: 8px;
     }
 
-    /* Franja institucional naranja seguridad + azul marino */
     .pc-accent-bar {
       height: 5px;
       width: 100%;
@@ -153,19 +141,15 @@
       background: var(--pc-navy-800);
     }
 
-    /* =========================================================================
-       ENCABEZADO HERO INSTITUCIONAL
-       ========================================================================= */
     .hero {
       background: linear-gradient(135deg, var(--pc-navy-900) 0%, var(--pc-navy-800) 58%, var(--pc-navy-700) 100%);
       color: #FFFFFF;
-      padding: 20px 18px 22px;
+      padding: 20px 20px 22px;
       position: relative;
       overflow: hidden;
       text-align: center;
     }
 
-    /* Marca de agua geométrica del triángulo de Protección Civil */
     .hero-watermark {
       position: absolute;
       right: -22px;
@@ -185,31 +169,27 @@
       letter-spacing: 1.1px;
       text-transform: uppercase;
       color: #FDBA74;
-      margin-bottom: 7px;
-      position: relative;
+      margin-bottom: 6px;
     }
 
-    /* Tamaño y alto de línea ajustados para que el nombre oficial completo luzca proporcionado en móvil */
     .hero h1 {
-      margin: 0 auto;
-      max-width: 390px;
-      font-size: clamp(14.5px, 3.85vw, 16.5px);
+      margin: 0;
+      font-size: 16.5px;
       font-weight: 800;
-      letter-spacing: 0.28px;
-      line-height: 1.32;
+      letter-spacing: 0.25px;
+      line-height: 1.25;
       color: #FFFFFF;
       position: relative;
     }
 
     .hero p {
-      margin: 7px 0 0;
+      margin: 6px 0 0;
       font-size: 12.5px;
       color: #CBD5E1;
       font-weight: 500;
       position: relative;
     }
 
-    /* Fila de píldoras: Versión 2.0 · Ver aviso + Reloj digital en vivo */
     .status-pills {
       display: flex;
       flex-wrap: wrap;
@@ -225,9 +205,9 @@
       align-items: center;
       gap: 6px;
       background: rgba(234, 88, 12, 0.24);
-      border: 1px solid rgba(249, 115, 22, 0.65);
+      border: 1px solid rgba(249, 115, 22, 0.6);
       color: #FFEDD5;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
@@ -237,7 +217,7 @@
     }
 
     .pill-version:hover {
-      background: rgba(234, 88, 12, 0.4);
+      background: rgba(234, 88, 12, 0.38);
     }
 
     .pill-version:active {
@@ -251,7 +231,7 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #F1F5F9;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 600;
@@ -274,9 +254,6 @@
       100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
 
-    /* =========================================================================
-       BANNER DESTACADO DE DESCARGA APK + BOTÓN NATIVO PWA
-       ========================================================================= */
     .install-zone {
       padding: 16px 18px 0;
       display: flex;
@@ -353,7 +330,6 @@
       flex-shrink: 0;
     }
 
-    /* Botón nativo PWA (oculto por defecto hasta beforeinstallprompt) */
     .btn-instalar {
       display: none;
       width: 100%;
@@ -377,9 +353,6 @@
       transform: scale(0.985);
     }
 
-    /* =========================================================================
-       CUERPO DEL FORMULARIO POR PASOS
-       ========================================================================= */
     .body {
       padding: 18px 18px 22px;
     }
@@ -421,7 +394,6 @@
       box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
     }
 
-    /* Botones de turno (Paso 1) */
     .turnos {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -499,7 +471,6 @@
       display: inline-flex;
     }
 
-    /* Botón de reintentar carga de personal */
     .btn-retry {
       display: none;
       align-items: center;
@@ -519,7 +490,6 @@
       display: inline-flex;
     }
 
-    /* Campos con ícono (Pasos 2 y 3) */
     .field-wrap {
       position: relative;
       display: flex;
@@ -580,7 +550,6 @@
       font-weight: 500;
     }
 
-    /* Botón mostrar / ocultar PIN */
     .btn-eye {
       position: absolute;
       right: 8px;
@@ -602,7 +571,6 @@
       color: var(--pc-navy-800);
     }
 
-    /* Aviso GPS en tono naranja claro */
     .aviso-gps {
       display: flex;
       align-items: flex-start;
@@ -624,7 +592,6 @@
       color: var(--pc-orange-600);
     }
 
-    /* Tarjeta interactiva de confirmación */
     .check-card {
       display: flex;
       align-items: center;
@@ -656,7 +623,6 @@
       margin: 0;
     }
 
-    /* Botones de acción Entrada / Salida */
     .acciones {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -708,7 +674,6 @@
       box-shadow: none;
     }
 
-    /* Banner dinámico de estado (#estado) */
     #estado {
       margin-top: 14px;
       padding: 12px 14px;
@@ -763,9 +728,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* =========================================================================
-       DOCUMENTACIÓN Y NORMATIVIDAD INTERNA
-       ========================================================================= */
     .docs {
       margin-top: 22px;
       padding-top: 18px;
@@ -828,7 +790,6 @@
       line-height: 1.3;
     }
 
-    /* Pie institucional (.card-footer) */
     .card-footer {
       background: #F8FAFC;
       border-top: 1px solid var(--pc-border);
@@ -852,12 +813,12 @@
     }
 
     /* =========================================================================
-       MODAL DE BIENVENIDA VERSIÓN 2.0 (#modalV2) — CON SCROLL INTERNO Y ALERTA
+       MODAL DE ACTUALIZACIÓN VERSIÓN 2.0
        ========================================================================= */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(7, 20, 38, 0.78);
+      background: rgba(7, 20, 38, 0.76);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -877,20 +838,19 @@
       background: #FFFFFF;
       max-width: 440px;
       width: 100%;
-      max-height: 90vh;
-      max-height: 90dvh;
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .modal-header {
       background: linear-gradient(135deg, var(--pc-navy-900), var(--pc-navy-700));
       color: #FFFFFF;
-      padding: 16px 18px;
+      padding: 16px 20px;
       text-align: center;
       border-bottom: 4px solid var(--pc-orange-600);
       flex-shrink: 0;
@@ -899,11 +859,11 @@
     .modal-badge {
       display: inline-block;
       background: rgba(234, 88, 12, 0.25);
-      border: 1px solid rgba(249, 115, 22, 0.65);
+      border: 1px solid rgba(249, 115, 22, 0.6);
       color: #FFEDD5;
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.75px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       padding: 3px 10px;
       border-radius: 999px;
@@ -914,21 +874,39 @@
       margin: 0;
       font-size: 16px;
       font-weight: 800;
-      line-height: 1.25;
     }
 
     .modal-body {
-      padding: 16px 18px;
+      padding: 16px 18px 18px;
       font-size: 12.8px;
       line-height: 1.48;
       color: #334155;
       overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1 1 auto;
     }
 
     .modal-body p {
       margin: 0 0 11px;
+    }
+
+    .hub-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--pc-blue-start);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 13px;
+      font-size: 12.3px;
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+
+    .hub-highlight svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--pc-blue-start);
     }
 
     .modal-list-title {
@@ -947,22 +925,21 @@
       margin: 0 0 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .modal-features li {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      font-size: 12.2px;
+      font-size: 12.3px;
       color: #334155;
-      line-height: 1.38;
     }
 
     .modal-feat-icon {
       width: 21px;
       height: 21px;
-      border-radius: 6px;
+      border-radius: 7px;
       background: var(--pc-orange-100);
       color: var(--pc-orange-600);
       display: inline-flex;
@@ -972,73 +949,48 @@
       margin-top: 1px;
     }
 
-    /* Recuadro de alerta obligatoria destacada (Opción 1) */
-    .modal-alert-box {
-      background: linear-gradient(135deg, #FEF2F2 0%, #FFF7ED 100%);
-      border: 1px solid #FECACA;
-      border-left: 4px solid var(--pc-alert-red);
-      border-radius: 13px;
-      padding: 13px 13px 11px;
-      box-shadow: 0 4px 14px rgba(198, 40, 40, 0.08);
+    .alerta-obligatoria {
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+      border-left: 4.5px solid #C62828;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      color: #7F1D1D;
+      font-size: 12.2px;
+      line-height: 1.45;
     }
 
-    .modal-alert-head {
+    .alerta-obligatoria-head {
       display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin-bottom: 7px;
-    }
-
-    .modal-alert-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: rgba(198, 40, 40, 0.12);
-      color: var(--pc-alert-red);
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .modal-alert-title {
-      margin: 0;
+      gap: 6px;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.25px;
+      color: #991B1B;
       text-transform: uppercase;
-      color: #991B1B;
-      line-height: 1.3;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
     }
 
-    .modal-alert-text {
-      margin: 0 !important;
-      font-size: 12.3px;
-      line-height: 1.46;
-      color: #1E293B;
+    .alerta-obligatoria p {
+      margin: 0;
+      font-weight: 500;
     }
 
-    .modal-alert-text strong {
-      color: #991B1B;
+    .alerta-obligatoria strong {
+      color: #7F1D1D;
+      font-weight: 800;
     }
 
-    .modal-alert-note {
-      margin: 9px 0 0 !important;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(198, 40, 40, 0.28);
-      font-size: 11.4px;
-      font-weight: 600;
-      line-height: 1.38;
-      color: #9A3412;
-    }
-
-    /* Pie fijo del modal para que el botón inferior nunca se corte */
-    .modal-footer {
-      padding: 12px 18px 16px;
-      background: #FFFFFF;
-      border-top: 1px solid #F1F5F9;
-      flex-shrink: 0;
+    .soporte-nota {
+      font-size: 11.8px;
+      color: var(--pc-text-muted);
+      background: #F8FAFC;
+      border: 1px solid var(--pc-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 14px;
     }
 
     .btn-modal {
@@ -1051,47 +1003,43 @@
       font-family: inherit;
       font-weight: 800;
       font-size: 14px;
-      letter-spacing: 0.2px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.32);
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.3);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .btn-modal:hover {
-      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.42);
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.4);
     }
 
     .btn-modal:active {
       transform: scale(0.98);
     }
 
-    /* Ajustes responsivos para pantallas muy angostas */
     @media (max-width: 360px) {
       .acciones,
       .docs-grid {
         grid-template-columns: 1fr;
-      }
-
-      .hero h1 {
-        font-size: 14px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- =========================================================================
-       VENTANA EMERGENTE INICIAL (#modalV2) — VERSIÓN 2.0 Y ALERTA OBLIGATORIA
-       ========================================================================= -->
+  <!-- Modal informativo de la Versión 2.0 -->
   <div id="modalV2" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalV2Title">
     <div class="modal">
       <div class="modal-header">
         <span class="modal-badge">Tonatico · Estado de México</span>
         <h2 id="modalV2Title">Actualización del Sistema — Versión 2.0</h2>
       </div>
-
       <div class="modal-body">
-        <p>Esta actualización responde a la voluntad de la <strong>Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos</strong> de <strong>Simplificar y Digitalizar</strong> sus procesos internos.</p>
+        <p>Esta actualización responde a la voluntad de <strong>Protección Civil, Gestión Integral del Riesgo y Bomberos</strong> de <strong>Simplificar y Digitalizar</strong> sus procesos internos.</p>
+
+        <div class="hub-highlight">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span><strong>Nueva actualización:</strong> Ya existe una actualización que centra todos los trámites internos en un solo sitio para facilitar el acceso y la gestión operativa.</span>
+        </div>
 
         <strong class="modal-list-title">Novedades de esta versión:</strong>
         <ul class="modal-features">
@@ -1121,57 +1069,41 @@
           </li>
         </ul>
 
-        <!-- Recuadro de alerta obligatoria destacada (Opción 1) -->
-        <div class="modal-alert-box" role="alert">
-          <div class="modal-alert-head">
-            <span class="modal-alert-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
-            </span>
-            <h3 class="modal-alert-title">IMPORTANTE: REGISTRO OBLIGATORIO DE ENTRADA Y SALIDA</h3>
+        <div class="alerta-obligatoria" role="alert">
+          <div class="alerta-obligatoria-head">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>IMPORTANTE: REGISTRO OBLIGATORIO DE ENTRADA Y SALIDA</span>
           </div>
-          <p class="modal-alert-text">
-            Es indispensable marcar correctamente tu <strong>ENTRADA y SALIDA</strong> en cada guardia 48x48. Si no registras tu salida al término del turno, <strong>el sistema bloqueará automáticamente tu siguiente entrada</strong>, lo cual quedará asentado como incidencia y <strong>podrá derivar en sanciones administrativas</strong> conforme al Reglamento Interno.
-          </p>
-          <p class="modal-alert-note">
-            En caso de olvido o falla técnica, repórtalo de inmediato a tu mando y a Sistemas y Digitalización.
-          </p>
+          <p>Es indispensable marcar correctamente tu <strong>ENTRADA y SALIDA</strong> en cada guardia 48x48. Si no registras tu salida al término del turno, <strong>el sistema bloqueará automáticamente tu siguiente entrada</strong>, lo cual quedará asentado como incidencia y <strong>podrá derivar en sanciones administrativas</strong> conforme al Reglamento Interno.</p>
         </div>
-      </div>
 
-      <div class="modal-footer">
+        <div class="soporte-nota">
+          En caso de olvido, inconveniente o duda con tu acceso, repórtalo de inmediato a tu mando y a <strong>Sistemas y Digitalización</strong>.
+        </div>
+
         <button type="button" class="btn-modal" onclick="cerrarModal()">Enterado, continuar</button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       CONTENEDOR PRINCIPAL DE LA APLICACIÓN
-       ========================================================================= -->
+  <!-- Contenedor principal -->
   <main class="app-shell">
     <div class="card">
 
-      <!-- Barra superior blanca con logotipo institucional -->
       <div class="logo-bar">
         <img
           src="https://lh3.googleusercontent.com/d/1qkrjkasJRwoC7-fHAM3OK76iWiBSPv2h"
           alt="Protección Civil, Gestión Integral del Riesgo y Bomberos Tonatico"
-          onerror="this.onerror=null;this.src='https://placehold.co/360x72/0B1F3A/FFFFFF?text=PCGIRyB+Tonatico';"
+          onerror="this.style.display='none'"
         >
       </div>
 
-      <!-- Franja institucional naranja seguridad y azul marino -->
       <div class="pc-accent-bar" aria-hidden="true">
         <span></span>
         <span></span>
       </div>
 
-      <!-- Encabezado Hero institucional -->
       <header class="hero">
-        <!-- Marca de agua geométrica del triángulo de Protección Civil -->
         <svg class="hero-watermark" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="60" cy="60" r="54" stroke="#F97316" stroke-width="6"/>
           <polygon points="60,18 98,86 22,86" stroke="#FFFFFF" stroke-width="6" fill="none"/>
@@ -1181,12 +1113,11 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>Control Operativo Digital</span>
         </div>
-
-        <h1>PROTECCIÓN CIVIL, GESTIÓN INTEGRAL DEL RIESGO Y BOMBEROS TONATICO</h1>
-        <p>Sistema Interno de Registro de Asistencia (48x48)</p>
+        <h1>PROTECCIÓN CIVIL, GESTIÓN INTEGRAL DEL RIESGO Y BOMBEROS</h1>
+        <p>Sistema Interno de Registro de Asistencia (48x48) · Tonatico</p>
 
         <div class="status-pills">
-          <button type="button" class="pill-version" onclick="abrirModal()" title="Ver aviso y reglas de la Versión 2.0">
+          <button type="button" class="pill-version" onclick="abrirModal()" title="Ver aviso y novedades de la Versión 2.0">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             <span>Versión 2.0 · Ver aviso</span>
           </button>
@@ -1198,16 +1129,14 @@
         </div>
       </header>
 
-      <!-- Zona de descarga APK + instalación PWA -->
       <section class="install-zone" aria-label="Descarga de aplicación">
         <a
           class="apk-banner"
-          href="https://drive.google.com/file/d/1MHTQKAtgMhilj1kUQBzgI74vZ9bF1tO6/view?usp=drivesdk"
+          href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view?usp=drivesdk"
           target="_blank"
           rel="noopener noreferrer"
         >
           <span class="apk-icon-box" aria-hidden="true">
-            <!-- Ícono SVG de Android -->
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.523 15.341a.96.96 0 1 1-.001-1.92.96.96 0 0 1 .001 1.92zm-11.046 0a.96.96 0 1 1-.001-1.92.96.96 0 0 1 .001 1.92zm11.405-6.02 1.997-3.46a.416.416 0 1 0-.721-.416l-2.022 3.504a12.16 12.16 0 0 0-5.136-1.127c-1.842 0-3.588.404-5.136 1.127L4.842 5.445a.416.416 0 1 0-.721.416l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.344-4.103-2.688-7.575-6.118-9.44z"/>
             </svg>
@@ -1226,10 +1155,8 @@
         </button>
       </section>
 
-      <!-- Cuerpo del formulario táctil en 3 pasos -->
       <div class="body">
 
-        <!-- Paso 1: Selección de turno -->
         <div class="step-group">
           <div class="step-label-row">
             <label class="step-label">
@@ -1255,7 +1182,6 @@
           </div>
         </div>
 
-        <!-- Paso 2: Selección de elemento operativo -->
         <div class="step-group">
           <div class="step-label-row">
             <label for="selectNombre" class="step-label">
@@ -1280,7 +1206,6 @@
           </div>
         </div>
 
-        <!-- Paso 3: PIN personal -->
         <div class="step-group">
           <div class="step-label-row">
             <label for="inputPin" class="step-label">
@@ -1315,19 +1240,16 @@
           </div>
         </div>
 
-        <!-- Aviso de ubicación GPS -->
         <div class="aviso-gps">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span>El registro es personal e intransferible. Al enviar, el sistema solicitará permiso para registrar tu ubicación GPS.</span>
         </div>
 
-        <!-- Casilla interactiva de confirmación -->
         <label class="check-card" for="chkFirma">
           <input type="checkbox" id="chkFirma">
           <span>Confirmo mi registro de asistencia</span>
         </label>
 
-        <!-- Botones de acción Entrada / Salida -->
         <div class="acciones">
           <button type="button" id="btnEntrada" class="btn-accion btn-entrada" onclick="iniciarEnvio('ENTRADA')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
@@ -1339,10 +1261,8 @@
           </button>
         </div>
 
-        <!-- Contenedor de estado (loading con spinner / ok / error) -->
         <div id="estado" role="status" aria-live="polite"></div>
 
-        <!-- Documentación y Normatividad Interna -->
         <section class="docs" aria-label="Documentación y Normatividad Interna">
           <div class="docs-titulo">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1378,9 +1298,8 @@
         </section>
       </div>
 
-      <!-- Pie de página institucional -->
       <footer class="card-footer">
-        <p>Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</p>
+        <p>Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</p>
         <p class="footer-sub">Apoyo de Sistemas y Digitalización</p>
       </footer>
 
@@ -1388,17 +1307,11 @@
   </main>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN DE BACKEND (GOOGLE APPS SCRIPT) Y ESTADO GLOBAL
-    // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFGGYWqbN_6osUOR4vWbUt_HD2barW0Bl7wL5Z8s6E68uNHeDEakvLkWxjQXrlD7ng3g/exec';
     let catalogo = { Rojo: [], Azul: [] };
     let turnoActual = '';
     let deferredPrompt = null;
 
-    // =========================================================================
-    // REGISTRO DE SERVICE WORKER Y EVENTOS DE INSTALACIÓN PWA
-    // =========================================================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1409,30 +1322,20 @@
       e.preventDefault();
       deferredPrompt = e;
       const btn = document.getElementById('btnInstalar');
-      if (!btn) return;
       btn.style.display = 'block';
       btn.onclick = async () => {
         if (!deferredPrompt) return;
-        try {
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-        } catch (err) {
-          // Ignorar cancelación del navegador
-        } finally {
-          deferredPrompt = null;
-          btn.style.display = 'none';
-        }
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btn.style.display = 'none';
       };
     });
 
     window.addEventListener('appinstalled', () => {
-      const btn = document.getElementById('btnInstalar');
-      if (btn) btn.style.display = 'none';
+      document.getElementById('btnInstalar').style.display = 'none';
     });
 
-    // =========================================================================
-    // RELOJ DIGITAL EN VIVO (ZONA HORARIA AMERICA/MEXICO_CITY)
-    // =========================================================================
     function actualizarReloj() {
       const el = document.getElementById('relojVivo');
       if (!el) return;
@@ -1456,13 +1359,9 @@
         el.textContent = new Date().toLocaleTimeString('es-MX', { hour12: false });
       }
     }
-
     actualizarReloj();
     setInterval(actualizarReloj, 1000);
 
-    // =========================================================================
-    // CARGA DE CATÁLOGO DE PERSONAL DESDE GOOGLE SHEETS (GET)
-    // =========================================================================
     function cargarPersonal() {
       const select = document.getElementById('selectNombre');
       const btnRetry = document.getElementById('btnReintentar');
@@ -1471,12 +1370,9 @@
       select.innerHTML = '<option value="">Cargando lista de personal...</option>';
 
       fetch(API_URL)
-        .then(r => {
-          if (!r.ok) throw new Error('Respuesta HTTP inválida');
-          return r.json();
-        })
+        .then(r => r.json())
         .then(data => {
-          if (data && data.ok && data.personal) {
+          if (data.ok) {
             catalogo = data.personal;
             if (turnoActual) {
               seleccionarTurno(turnoActual);
@@ -1497,20 +1393,14 @@
         });
     }
 
-    // Cargar catálogo al iniciar la aplicación
     cargarPersonal();
 
-    // =========================================================================
-    // CONTROLES DE MODAL, VISIBILIDAD DE PIN Y SELECCIÓN DE TURNO
-    // =========================================================================
     function cerrarModal() {
-      const modal = document.getElementById('modalV2');
-      if (modal) modal.style.display = 'none';
+      document.getElementById('modalV2').style.display = 'none';
     }
 
     function abrirModal() {
-      const modal = document.getElementById('modalV2');
-      if (modal) modal.style.display = 'flex';
+      document.getElementById('modalV2').style.display = 'flex';
     }
 
     function togglePinVisibility() {
@@ -1540,9 +1430,6 @@
       ocultarEstado();
     }
 
-    // =========================================================================
-    // VALIDACIÓN, GEOLOCALIZACIÓN GPS Y ENVÍO DE REGISTRO (POST)
-    // =========================================================================
     function iniciarEnvio(tipo) {
       const nombre = document.getElementById('selectNombre').value;
       const pin = document.getElementById('inputPin').value.trim();
@@ -1580,10 +1467,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ turno, nombre, pin, tipo, gps })
       })
-        .then(r => {
-          if (!r.ok) throw new Error('Error de red');
-          return r.json();
-        })
+        .then(r => r.json())
         .then(res => {
           mostrarEstado(res.mensaje, res.ok ? 'ok' : 'error');
           if (res.ok) {
@@ -1598,9 +1482,6 @@
         });
     }
 
-    // =========================================================================
-    // UTILIDADES DE INTERFAZ Y BANNER DE ESTADO
-    // =========================================================================
     function bloquearBotones(estado) {
       document.getElementById('btnEntrada').disabled = estado;
       document.getElementById('btnSalida').disabled = estado;
