@@ -471,6 +471,80 @@
       display: inline-flex;
     }
 
+    /* Tarjeta Área Administrativa (Próximamente / Deshabilitada) */
+    .admin-card-disabled {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px dashed #94A3B8;
+      border-radius: var(--radius-md);
+      background: #F1F5F9;
+      color: #475569;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .admin-card-disabled:hover {
+      background: #E2E8F0;
+      border-color: #64748B;
+    }
+
+    .admin-card-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .admin-icon-lock {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #E2E8F0;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .admin-card-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+      line-height: 1.2;
+    }
+
+    .admin-card-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .admin-pill-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      color: #C2410C;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+    }
+
     .btn-retry {
       display: none;
       align-items: center;
@@ -705,6 +779,13 @@
       background: #FEF2F2;
       color: #991B1B;
       border: 1px solid #FECACA;
+    }
+
+    #estado.info {
+      display: flex;
+      background: #FFF7ED;
+      color: #9A3412;
+      border: 1px solid #FED7AA;
     }
 
     #estado.loading {
@@ -1161,7 +1242,7 @@
           <div class="step-label-row">
             <label class="step-label">
               <span class="step-num">1</span>
-              <span>Selecciona tu turno</span>
+              <span>Selecciona tu turno o área</span>
             </label>
           </div>
           <div class="turnos">
@@ -1179,6 +1260,26 @@
               </span>
               <span>TURNO AZUL</span>
             </button>
+
+            <!-- Sección Área Administrativa (visible pero deshabilitada hasta próxima habilitación) -->
+            <button
+              type="button"
+              id="btnAdmin"
+              class="admin-card-disabled"
+              aria-disabled="true"
+              onclick="avisarAdminProximamente()"
+            >
+              <span class="admin-card-left">
+                <span class="admin-icon-lock" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span>
+                  <span class="admin-card-title">ÁREA ADMINISTRATIVA</span>
+                  <span class="admin-card-sub">Horario: Lun a Vie · 09:00 a 15:00 hrs</span>
+                </span>
+              </span>
+              <span class="admin-pill-soon">Próximamente</span>
+            </button>
           </div>
         </div>
 
@@ -1186,7 +1287,7 @@
           <div class="step-label-row">
             <label for="selectNombre" class="step-label">
               <span class="step-num">2</span>
-              <span>Nombre del elemento operativo</span>
+              <span>Nombre del elemento</span>
             </label>
             <button type="button" id="btnReintentar" class="btn-retry" onclick="cargarPersonal()">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -1411,6 +1512,10 @@
       input.type = isPassword ? 'text' : 'password';
       eyeShow.style.display = isPassword ? 'none' : 'block';
       eyeHide.style.display = isPassword ? 'block' : 'none';
+    }
+
+    function avisarAdminProximamente() {
+      mostrarEstado('La sección del Área Administrativa (Lun–Vie · 09:00 a 15:00 hrs) se habilitará próximamente.', 'info');
     }
 
     function seleccionarTurno(turno) {
