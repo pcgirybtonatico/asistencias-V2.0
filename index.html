@@ -21,24 +21,20 @@
 
   <style>
     :root {
-      /* Paleta Navideña · Bosque nocturno + Oro */
       --pc-navy-950: #05100a;
       --pc-navy-900: #0B2818;
       --pc-navy-800: #123a24;
       --pc-navy-700: #1a5133;
 
-      /* Acentos dorados */
       --pc-orange-600: #B8860B;
       --pc-orange-500: #D4AF37;
       --pc-orange-100: #FEF3C7;
       --pc-orange-50: #FFFBEB;
 
-      /* Dorado adicional */
       --pc-gold: #D4AF37;
       --pc-gold-light: #F4D03F;
       --pc-gold-dark: #B8860B;
 
-      /* Rojos y verdes navideños */
       --pc-xmas-red: #C81E1E;
       --pc-xmas-red-dark: #7F1D1D;
       --pc-xmas-green: #15803D;
@@ -51,7 +47,6 @@
       --pc-text-muted: #475569;
       --pc-text-soft: #475569;
 
-      /* Turnos */
       --pc-red-start: #991B1B;
       --pc-red-end: #DC2626;
       --pc-blue-start: #1E3A8A;
@@ -99,9 +94,6 @@
     body::before { width: 320px; height: 320px; top: -90px; right: -80px; background: rgba(220, 38, 38, 0.30); }
     body::after { width: 340px; height: 340px; bottom: -100px; left: -90px; background: rgba(212, 175, 55, 0.24); }
 
-    /* ============================================================
-       NIEVE CAYENDO
-    ============================================================ */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -142,9 +134,6 @@
       position: relative;
     }
 
-    /* ============================================================
-       BOLAS DE NAVIDAD (ORNAMENTOS) EN LAS ESQUINAS
-    ============================================================ */
     .ornament {
       position: absolute;
       top: 0;
@@ -161,9 +150,6 @@
       50%      { transform: rotate(4deg); }
     }
 
-    /* ============================================================
-       LOGO BAR + GORRO DE SANTA
-    ============================================================ */
     .logo-bar {
       background: #FFFFFF;
       padding: 18px 18px 12px;
@@ -205,7 +191,6 @@
       margin: 0 auto;
       object-fit: contain;
     }
-    /* Gorro de Santa sobre el logo */
     .santa-hat {
       position: absolute;
       top: -22px;
@@ -217,9 +202,6 @@
       filter: drop-shadow(0 3px 4px rgba(0,0,0,0.18));
     }
 
-    /* ============================================================
-       CINTA DE CARAMELO (ACENTO)
-    ============================================================ */
     .pc-accent-bar {
       height: 6px;
       width: 100%;
@@ -231,9 +213,6 @@
       box-shadow: inset 0 -1px 0 rgba(0,0,0,0.08);
     }
 
-    /* ============================================================
-       LUCES NAVIDEÑAS
-    ============================================================ */
     .christmas-lights {
       display: flex;
       justify-content: space-evenly;
@@ -289,9 +268,6 @@
       50%      { opacity: 1;   transform: scale(1.15) rotate(180deg); }
     }
 
-    /* ============================================================
-       HERO
-    ============================================================ */
     .hero {
       background:
         radial-gradient(circle at 80% 10%, rgba(244, 208, 63, 0.20), transparent 55%),
@@ -356,7 +332,6 @@
       position: relative;
     }
 
-    /* Cinta dorada festiva bajo el subtítulo */
     .hero-ribbon {
       position: relative;
       display: inline-flex;
@@ -966,9 +941,6 @@
     .doc-link-top .ext-icon { color: #94A3B8; }
     .doc-link span { font-size: 12px; font-weight: 700; line-height: 1.3; }
 
-    /* ============================================================
-       FOOTER FESTIVO
-    ============================================================ */
     .card-footer {
       position: relative;
       background:
@@ -1022,6 +994,173 @@
       color: var(--pc-gold-dark);
     }
 
+    /* ============================================================
+       MODAL DE REGISTRO (MÍN. 5s, BLOQUEADO HASTA CONFIRMAR)
+    ============================================================ */
+    .reg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 16, 10, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .reg-modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+    .reg-modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #FFFFFF;
+      color: var(--pc-text-main);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(212, 175, 55, 0.45);
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.24s ease;
+    }
+    .reg-modal-backdrop.open .reg-modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .reg-modal-header {
+      background: linear-gradient(135deg, var(--pc-navy-900), var(--pc-navy-700));
+      color: #FFFFFF;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--pc-gold);
+    }
+    .reg-modal-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reg-modal-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.22);
+      border: 1px solid rgba(244, 208, 63, 0.65);
+      color: #FEF3C7;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .reg-modal-body {
+      padding: 20px 18px 18px;
+      text-align: center;
+    }
+    .reg-modal-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #FCD34D;
+    }
+    .reg-modal-card.state-ok .reg-modal-icon {
+      background: #ECFDF5;
+      color: #059669;
+      border-color: #A7F3D0;
+      animation: popIn 0.35s ease;
+    }
+    .reg-modal-card.state-error .reg-modal-icon {
+      background: #FEF2F2;
+      color: #DC2626;
+      border-color: #FECACA;
+      animation: shakeError 0.4s ease;
+    }
+    .reg-modal-step {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--pc-navy-900);
+      line-height: 1.35;
+    }
+    .reg-modal-sub {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--pc-text-muted);
+      font-weight: 500;
+    }
+    .reg-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .reg-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pc-gold-dark), var(--pc-gold-light), var(--pc-green-end));
+      transition: width 0.2s linear, background 0.25s ease;
+    }
+    .reg-modal-card.state-ok .reg-progress-fill {
+      width: 100% !important;
+      background: linear-gradient(90deg, var(--pc-green-start), var(--pc-green-end));
+    }
+    .reg-modal-card.state-error .reg-progress-fill {
+      background: linear-gradient(90deg, var(--pc-red-start), var(--pc-red-end));
+    }
+    .reg-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pc-text-soft);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
+    }
+    .reg-modal-actions {
+      display: none;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .reg-modal-actions.visible {
+      display: flex;
+    }
+    .reg-btn-cerrar {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--pc-navy-900), #334155);
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .reg-btn-cerrar:active {
+      transform: scale(0.98);
+    }
+    .reg-btn-cerrar:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1046,7 +1185,6 @@
   <main class="app-shell">
     <div class="card">
 
-      <!-- Bolas de Navidad en las esquinas superiores -->
       <svg class="ornament ornament-left" width="46" height="120" viewBox="0 0 46 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="23" y1="0" x2="23" y2="28" stroke="#D4AF37" stroke-width="1.6"/>
         <rect x="16" y="26" width="14" height="8" rx="2" fill="#B8860B"/>
@@ -1067,7 +1205,6 @@
 
       <div class="logo-bar">
         <div class="logo-wrap">
-          <!-- Gorro de Santa -->
           <svg class="santa-hat" viewBox="0 0 62 46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M6 34 Q10 6 34 6 Q46 6 46 18 Q46 24 40 30 L8 38 Z"
                   fill="#C81E1E" stroke="#7F1D1D" stroke-width="1.5" stroke-linejoin="round"/>
@@ -1085,10 +1222,8 @@
         </div>
       </div>
 
-      <!-- Cinta de caramelo -->
       <div class="pc-accent-bar" aria-hidden="true"></div>
 
-      <!-- Guirnalda de luces -->
       <div class="christmas-lights" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
@@ -1096,7 +1231,6 @@
       </div>
 
       <header class="hero">
-        <!-- Árbol de Navidad como marca de agua -->
         <svg class="hero-watermark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M60 10 L78 42 L68 42 L86 70 L74 70 L92 98 L28 98 L46 70 L34 70 L52 42 L42 42 Z"
                 fill="none" stroke="#F4D03F" stroke-width="3" stroke-linejoin="round"/>
@@ -1342,6 +1476,45 @@
     </div>
   </main>
 
+  <!-- Modal de confirmación / proceso de registro (mín. 5s) -->
+  <div
+    class="reg-modal-backdrop"
+    id="regModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="regModalTitle"
+    aria-describedby="regModalStep"
+  >
+    <div class="reg-modal-card" id="regModalCard">
+      <div class="reg-modal-header">
+        <h2 class="reg-modal-title" id="regModalTitle">Procesando registro</h2>
+        <span class="reg-modal-badge" id="regModalTimer">5.0s</span>
+      </div>
+      <div class="reg-modal-body">
+        <div class="reg-modal-icon" id="regModalIcon" aria-hidden="true">
+          <div class="spinner" style="width:24px;height:24px;border-width:3px;"></div>
+        </div>
+        <p class="reg-modal-step" id="regModalStep">Obteniendo ubicación GPS...</p>
+        <p class="reg-modal-sub" id="regModalSub">Espera al menos 5 segundos y no cierres esta ventana.</p>
+
+        <div class="reg-progress-track" aria-hidden="true">
+          <div class="reg-progress-fill" id="regProgressFill"></div>
+        </div>
+        <div class="reg-progress-meta">
+          <span id="regProgressLabel">Progreso mínimo (5s)</span>
+          <span id="regProgressPct">0%</span>
+        </div>
+
+        <div class="reg-modal-actions" id="regModalActions">
+          <button type="button" class="reg-btn-cerrar" id="regBtnCerrar" onclick="cerrarModalRegistro()">
+            Entendido / Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
   <noscript>
     <div style="max-width:480px;margin:16px auto;padding:14px;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;border-radius:12px;font-family:sans-serif;font-size:13px;text-align:center;">
       Este sistema requiere JavaScript habilitado para funcionar correctamente.
@@ -1351,9 +1524,6 @@
   <script>
     'use strict';
 
-    /* =====================================================================
-       CONFIGURACIÓN GLOBAL
-    ===================================================================== */
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFGGYWqbN_6osUOR4vWbUt_HD2barW0Bl7wL5Z8s6E68uNHeDEakvLkWxjQXrlD7ng3g/exec';
 
     const FETCH_TIMEOUT_MS = 15000;
@@ -1366,10 +1536,8 @@
     const IDEMPOTENCY_MS = 10000;
     const LAST_SUBMIT_KEY = 'pc_last_submit_v3';
     const PIN_IDLE_CLEAR_MS = 2 * 60 * 1000;
+    const MIN_MODAL_DURATION_MS = 5000;
 
-    /* =====================================================================
-       ESTADO EN MEMORIA
-    ===================================================================== */
     let catalogo = { Rojo: [], Azul: [], Administrativo: [] };
     let turnoActual = '';
     let deferredPrompt = null;
@@ -1379,9 +1547,11 @@
     let pinIdleTimer = null;
     let initialized = false;
 
-    /* =====================================================================
-       NIEVE NAVIDEÑA
-    ============================================================ */
+    let regModalOpen = false;
+    let regModalCanClose = false;
+    let regAutoCloseTimer = null;
+    let regProgressRaf = null;
+
     function crearNieve() {
       const container = document.getElementById('snow');
       if (!container) return;
@@ -1405,9 +1575,6 @@
       container.appendChild(frag);
     }
 
-    /* =====================================================================
-       UTILIDADES DE SEGURIDAD / RED
-    ===================================================================== */
     async function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -1439,9 +1606,6 @@
       return (v == null ? '' : String(v)).slice(0, 200);
     }
 
-    /* =====================================================================
-       ANTI-DOBLE-ENVÍO
-    ===================================================================== */
     function isRecentDuplicateSubmit(submitKey) {
       try {
         const raw = sessionStorage.getItem(LAST_SUBMIT_KEY);
@@ -1460,9 +1624,6 @@
       } catch {}
     }
 
-    /* =====================================================================
-       RATE LIMITING
-    ===================================================================== */
     function readRateLimit() {
       try { return JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) || '{}') || {}; }
       catch { return {}; }
@@ -1504,9 +1665,6 @@
       writeRateLimit(data);
     }
 
-    /* =====================================================================
-       CACHÉ DEL CATÁLOGO
-    ===================================================================== */
     function getCachedCatalog() {
       try {
         const raw = localStorage.getItem(CATALOG_CACHE_KEY);
@@ -1524,9 +1682,6 @@
       } catch {}
     }
 
-    /* =====================================================================
-       RELOJ EN VIVO
-    ===================================================================== */
     function actualizarReloj() {
       const el = document.getElementById('relojVivo');
       if (!el) return;
@@ -1548,9 +1703,6 @@
     actualizarReloj();
     setInterval(actualizarReloj, 1000);
 
-    /* =====================================================================
-       ESTADO DE CONEXIÓN
-    ===================================================================== */
     function actualizarEstadoConexion() {
       const pill = document.getElementById('pillOffline');
       if (!pill) return;
@@ -1564,9 +1716,6 @@
     window.addEventListener('offline', actualizarEstadoConexion);
     actualizarEstadoConexion();
 
-    /* =====================================================================
-       SERVICE WORKER + PWA
-    ===================================================================== */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1591,9 +1740,6 @@
       if (btn) btn.style.display = 'none';
     });
 
-    /* =====================================================================
-       CARGA DEL PERSONAL
-    ===================================================================== */
     function renderSelectLoading() {
       const select = document.getElementById('selectNombre');
       select.disabled = true;
@@ -1659,9 +1805,6 @@
       }
     }
 
-    /* =====================================================================
-       UI: SELECCIÓN DE TURNO
-    ===================================================================== */
     function seleccionarTurno(turno) {
       if (!['Rojo', 'Azul', 'Administrativo'].includes(turno)) return;
       turnoActual = turno;
@@ -1702,9 +1845,6 @@
       ocultarEstado();
     }
 
-    /* =====================================================================
-       PIN: mostrar/ocultar + auto-limpieza
-    ===================================================================== */
     function togglePinVisibility() {
       const input = document.getElementById('inputPin');
       const eyeShow = document.getElementById('eyeIconShow');
@@ -1713,6 +1853,19 @@
       input.type = isPassword ? 'text' : 'password';
       eyeShow.style.display = isPassword ? 'none' : 'block';
       eyeHide.style.display = isPassword ? 'block' : 'none';
+    }
+
+    function limpiarPinYCasilla() {
+      const input = document.getElementById('inputPin');
+      const chk = document.getElementById('chkFirma');
+      if (input) {
+        input.value = '';
+        input.type = 'password';
+        document.getElementById('eyeIconShow').style.display = 'block';
+        document.getElementById('eyeIconHide').style.display = 'none';
+      }
+      if (chk) chk.checked = false;
+      if (pinIdleTimer) clearTimeout(pinIdleTimer);
     }
 
     function resetPinIdleTimer() {
@@ -1728,51 +1881,197 @@
       }, PIN_IDLE_CLEAR_MS);
     }
 
-    /* =====================================================================
-       GPS
-    ===================================================================== */
-    function obtenerGPS() {
-      return new Promise((resolve, reject) => {
-        if (!navigator.geolocation) {
-          return reject(new Error('Tu navegador o dispositivo no soporta geolocalización GPS.'));
-        }
-        let settled = false;
-        const timeoutId = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            reject(new Error('Tiempo de espera agotado al obtener tu ubicación GPS. Activa la ubicación e intenta de nuevo.'));
-          }
-        }, 15000);
+    function setRegModalIcon(state) {
+      const iconBox = document.getElementById('regModalIcon');
+      if (!iconBox) return;
+      if (state === 'ok') {
+        iconBox.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+      } else if (state === 'error') {
+        iconBox.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+      } else {
+        iconBox.innerHTML = '<div class="spinner" style="width:24px;height:24px;border-width:3px;"></div>';
+      }
+    }
 
+    function abrirModalRegistro(tipo) {
+      if (regAutoCloseTimer) {
+        clearTimeout(regAutoCloseTimer);
+        regAutoCloseTimer = null;
+      }
+      if (regProgressRaf) {
+        cancelAnimationFrame(regProgressRaf);
+        regProgressRaf = null;
+      }
+
+      const backdrop = document.getElementById('regModal');
+      const card = document.getElementById('regModalCard');
+      const title = document.getElementById('regModalTitle');
+      const step = document.getElementById('regModalStep');
+      const sub = document.getElementById('regModalSub');
+      const actions = document.getElementById('regModalActions');
+      const fill = document.getElementById('regProgressFill');
+      const pct = document.getElementById('regProgressPct');
+      const timerBadge = document.getElementById('regModalTimer');
+      const label = document.getElementById('regProgressLabel');
+
+      regModalOpen = true;
+      regModalCanClose = false;
+
+      card.classList.remove('state-ok', 'state-error');
+      actions.classList.remove('visible');
+      setRegModalIcon('loading');
+
+      title.textContent = tipo === 'SALIDA' ? 'Registrando salida' : 'Registrando entrada';
+      step.textContent = 'Obteniendo ubicación GPS...';
+      sub.textContent = 'Espera al menos 5 segundos y no cierres esta ventana.';
+      label.textContent = 'Progreso mínimo (5s)';
+      fill.style.width = '0%';
+      pct.textContent = '0%';
+      timerBadge.textContent = '5.0s';
+
+      backdrop.classList.add('open');
+
+      const startTs = performance.now();
+      const tickProgress = (now) => {
+        if (!regModalOpen) return;
+        const elapsed = now - startTs;
+        const ratio = Math.min(1, elapsed / MIN_MODAL_DURATION_MS);
+        const percent = Math.round(ratio * 100);
+        const leftSec = Math.max(0, (MIN_MODAL_DURATION_MS - elapsed) / 1000).toFixed(1);
+
+        if (!card.classList.contains('state-ok')) {
+          fill.style.width = percent + '%';
+        }
+        pct.textContent = percent + '%';
+        timerBadge.textContent = regModalCanClose ? 'Listo' : `${leftSec}s`;
+
+        if (elapsed < MIN_MODAL_DURATION_MS) {
+          regProgressRaf = requestAnimationFrame(tickProgress);
+        } else {
+          regProgressRaf = null;
+          timerBadge.textContent = 'Listo';
+        }
+      };
+      regProgressRaf = requestAnimationFrame(tickProgress);
+
+      return startTs;
+    }
+
+    function actualizarEtapaRegistro(textoStep, textoSub) {
+      if (!regModalOpen) return;
+      const step = document.getElementById('regModalStep');
+      const sub = document.getElementById('regModalSub');
+      if (step && textoStep) step.textContent = safeString(textoStep);
+      if (sub && textoSub) sub.textContent = safeString(textoSub);
+    }
+
+    function esperarMinimoModal(startTs) {
+      const elapsed = performance.now() - startTs;
+      const rest = Math.max(0, MIN_MODAL_DURATION_MS - elapsed);
+      if (rest <= 0) return Promise.resolve();
+      return new Promise(resolve => setTimeout(resolve, rest));
+    }
+
+    function finalizarModalRegistro(exito, mensaje, limpiarTrasOk = false) {
+      if (!regModalOpen) return;
+      const card = document.getElementById('regModalCard');
+      const step = document.getElementById('regModalStep');
+      const sub = document.getElementById('regModalSub');
+      const actions = document.getElementById('regModalActions');
+      const fill = document.getElementById('regProgressFill');
+      const pct = document.getElementById('regProgressPct');
+      const label = document.getElementById('regProgressLabel');
+      const timerBadge = document.getElementById('regModalTimer');
+
+      regModalCanClose = true;
+      timerBadge.textContent = 'Listo';
+      fill.style.width = '100%';
+      pct.textContent = '100%';
+
+      if (exito) {
+        card.classList.remove('state-error');
+        card.classList.add('state-ok');
+        setRegModalIcon('ok');
+        step.textContent = safeString(mensaje);
+        sub.textContent = 'Registro confirmado. Cerrando ventana automáticamente...';
+        label.textContent = 'Confirmado';
+        actions.classList.remove('visible');
+
+        if (limpiarTrasOk) {
+          limpiarPinYCasilla();
+        }
+
+        regAutoCloseTimer = setTimeout(() => {
+          cerrarModalRegistro(true);
+        }, 1400);
+      } else {
+        card.classList.remove('state-ok');
+        card.classList.add('state-error');
+        setRegModalIcon('error');
+        step.textContent = safeString(mensaje);
+        sub.textContent = 'Revisa el mensaje o intenta de nuevo.';
+        label.textContent = 'Atención';
+        actions.classList.add('visible');
+      }
+    }
+
+    function cerrarModalRegistro(forzar = false) {
+      if (!forzar && !regModalCanClose) return;
+      if (regAutoCloseTimer) {
+        clearTimeout(regAutoCloseTimer);
+        regAutoCloseTimer = null;
+      }
+      if (regProgressRaf) {
+        cancelAnimationFrame(regProgressRaf);
+        regProgressRaf = null;
+      }
+      regModalOpen = false;
+      regModalCanClose = false;
+      const backdrop = document.getElementById('regModal');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    function posicionGPSPromesa(highAccuracy, timeoutMs) {
+      return new Promise((resolve, reject) => {
         navigator.geolocation.getCurrentPosition(
           pos => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timeoutId);
             const lat = Number(pos.coords.latitude).toFixed(6);
             const lng = Number(pos.coords.longitude).toFixed(6);
             resolve(`${lat},${lng}`);
           },
-          err => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timeoutId);
-            if (err && err.code === 1) {
-              reject(new Error('Debes permitir el acceso a tu ubicación GPS para registrar asistencia.'));
-            } else if (err && err.code === 2) {
-              reject(new Error('No se pudo determinar tu ubicación actual. Verifica que el GPS esté encendido.'));
-            } else {
-              reject(new Error('Tiempo agotado al buscar señal GPS. Intenta en un lugar más despejado.'));
-            }
-          },
-          { enableHighAccuracy: true, timeout: 14000, maximumAge: 0 }
+          err => reject(err),
+          { enableHighAccuracy: highAccuracy, timeout: timeoutMs, maximumAge: 0 }
         );
       });
     }
 
-    /* =====================================================================
-       LOCKOUT UI
-    ===================================================================== */
+    async function obtenerGPS() {
+      if (!navigator.geolocation) {
+        throw new Error('Tu navegador o dispositivo no soporta geolocalización GPS.');
+      }
+
+      try {
+        return await posicionGPSPromesa(true, 7500);
+      } catch (errAlta) {
+        if (errAlta && errAlta.code === 1) {
+          throw new Error('Debes permitir el acceso a tu ubicación GPS para registrar asistencia.');
+        }
+
+        actualizarEtapaRegistro('Reintentando ubicación GPS...', 'Ajustando señal de ubicación en tu dispositivo.');
+        try {
+          return await posicionGPSPromesa(false, 8000);
+        } catch (errBaja) {
+          if (errBaja && errBaja.code === 1) {
+            throw new Error('Debes permitir el acceso a tu ubicación GPS para registrar asistencia.');
+          }
+          if (errBaja && errBaja.code === 2) {
+            throw new Error('No se pudo determinar tu ubicación. Verifica que el GPS esté encendido y sal a un lugar más despejado.');
+          }
+          throw new Error('Tiempo agotado al buscar señal GPS. Sal a un lugar más despejado e intenta de nuevo.');
+        }
+      }
+    }
+
     function iniciarLockoutCountdown(endTime) {
       if (lockoutTimer) clearInterval(lockoutTimer);
       bloquearBotones(true);
@@ -1792,9 +2091,6 @@
       lockoutTimer = setInterval(tick, 1000);
     }
 
-    /* =====================================================================
-       ENVÍO DE ASISTENCIA
-    ===================================================================== */
     async function iniciarEnvio(tipo) {
       if (submissionInProgress) return;
 
@@ -1818,23 +2114,26 @@
 
       submissionInProgress = true;
       bloquearBotones(true);
-      mostrarEstado('Obteniendo ubicación GPS...', 'loading');
+      const modalStartTs = abrirModalRegistro(tipo);
 
       let gps = '';
       try {
         gps = await obtenerGPS();
       } catch (err) {
+        const gpsMsg = err?.message || 'No se pudo obtener la ubicación GPS.';
+        await esperarMinimoModal(modalStartTs);
+        finalizarModalRegistro(false, gpsMsg, false);
+        mostrarEstado(gpsMsg, 'error');
         submissionInProgress = false;
         bloquearBotones(false);
-        mostrarEstado(err?.message || 'No se pudo obtener la ubicación GPS.', 'error');
         return;
       }
 
-      await enviarAlServidor(turnoActual, nombre, pin, tipo, gps, submitKey);
+      await enviarAlServidor(turnoActual, nombre, pin, tipo, gps, submitKey, modalStartTs);
     }
 
-    async function enviarAlServidor(turno, nombre, pin, tipo, gps, submitKey) {
-      mostrarEstado('Validando PIN y guardando registro...', 'loading');
+    async function enviarAlServidor(turno, nombre, pin, tipo, gps, submitKey, modalStartTs) {
+      actualizarEtapaRegistro('Validando PIN y guardando registro...', 'Confirmando asistencia con el servidor.');
 
       try {
         const res = await fetchWithTimeout(API_URL, {
@@ -1857,16 +2156,16 @@
         }
 
         const mensaje = safeString(data.mensaje || (data.ok ? 'Registro exitoso.' : 'No se pudo completar el registro.'));
+        await esperarMinimoModal(modalStartTs);
 
         if (data.ok) {
+          finalizarModalRegistro(true, mensaje, true);
           mostrarEstadoConIcono(mensaje, 'ok');
           clearFailedAttempts(nombre);
           recordRecentSubmit(submitKey);
-          document.getElementById('inputPin').value = '';
-          document.getElementById('chkFirma').checked = false;
-          if (pinIdleTimer) clearTimeout(pinIdleTimer);
         } else {
           recordFailedAttempt(nombre);
+          finalizarModalRegistro(false, mensaje, false);
           mostrarEstadoConIcono(mensaje, 'error');
           const rl = checkRateLimit(nombre);
           if (rl.locked) {
@@ -1877,6 +2176,8 @@
         const msg = (!navigator.onLine)
           ? 'Sin conexión a internet. Verifica tu red e intenta de nuevo.'
           : 'Error de conexión con el servidor. Intenta de nuevo en unos segundos.';
+        await esperarMinimoModal(modalStartTs);
+        finalizarModalRegistro(false, msg, false);
         mostrarEstado(msg, 'error');
       } finally {
         submissionInProgress = false;
@@ -1884,9 +2185,6 @@
       }
     }
 
-    /* =====================================================================
-       UI HELPERS
-    ===================================================================== */
     function bloquearBotones(estado) {
       const bE = document.getElementById('btnEntrada');
       const bS = document.getElementById('btnSalida');
@@ -1944,9 +2242,6 @@
       div.innerHTML = '';
     }
 
-    /* =====================================================================
-       INICIALIZACIÓN ÚNICA
-    ===================================================================== */
     function initApp() {
       if (initialized) return;
       initialized = true;
@@ -1976,6 +2271,7 @@
     window.iniciarEnvio = iniciarEnvio;
     window.togglePinVisibility = togglePinVisibility;
     window.cargarPersonal = cargarPersonal;
+    window.cerrarModalRegistro = cerrarModalRegistro;
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp, { once: true });
