@@ -1254,16 +1254,48 @@
       animation: modalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .salida-notice-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       background: linear-gradient(135deg, #7F1D1D, #C81E1E);
       color: #FFFFFF;
-      padding: 15px 18px;
+      padding: 16px 18px;
       border-bottom: 2px solid var(--pc-gold);
+    }
+    .salida-notice-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: #C81E1E;
+      animation: avisoLatido 1.4s ease-in-out infinite;
+    }
+    @keyframes avisoLatido {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
+      50%      { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .salida-notice-icon { animation: none; }
+    }
+    .salida-notice-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin-bottom: 2px;
     }
     .salida-notice-title {
       margin: 0;
-      font-size: 14.5px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 900;
       letter-spacing: 0.3px;
+      line-height: 1.2;
     }
     .salida-notice-body {
       padding: 20px 18px;
@@ -1301,6 +1333,7 @@
       transition: transform 0.15s ease;
     }
     .salida-notice-btn:active { transform: scale(0.98); }
+    .salida-notice-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .salida-notice-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
     /* ============================================================
@@ -1803,7 +1836,13 @@
   <div class="salida-notice-backdrop" id="salidaNoticeModal" role="dialog" aria-modal="true" aria-labelledby="salidaNoticeTitle">
     <div class="salida-notice-card">
       <div class="salida-notice-header">
-        <h2 class="salida-notice-title" id="salidaNoticeTitle">Recordatorio Operativo · Registro de Salida</h2>
+        <span class="salida-notice-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div>
+          <span class="salida-notice-kicker">Antes de continuar</span>
+          <h2 class="salida-notice-title" id="salidaNoticeTitle">¡No olvides marcar tu SALIDA!</h2>
+        </div>
       </div>
       <div class="salida-notice-body">
         <p style="margin:0;">Al concluir tu guardia (48x48) o jornada administrativa (Lun a Vie, 09:00 a 15:00 hrs), <strong>no olvides registrar tu SALIDA</strong>.</p>
@@ -1811,7 +1850,7 @@
           Omitir la salida genera incidencias en el pase de lista, altera el cómputo de horas y puede derivar en medidas administrativas. Si un turno previo excede su tiempo sin salida, el sistema lo marcará como cierre automático para no detener la operación.
         </div>
         <p class="salida-notice-sub">Procura estar en un lugar con buena señal y esperar a que termine la confirmación en pantalla antes de cerrar.</p>
-        <button type="button" class="salida-notice-btn" onclick="cerrarAvisoSalida()">Enterado, continuar</button>
+        <button type="button" class="salida-notice-btn" id="salidaNoticeBtn" onclick="cerrarAvisoSalida()">Enterado, continuar</button>
       </div>
     </div>
   </div>
@@ -2854,13 +2893,45 @@
 
     /* ---------- Avisos / modales externos ---------- */
 
-    function abrirAvisoSalida() {
+    // Tiempo que el botón permanece bloqueado al abrir el portal, para que el aviso se lea.
+    const AVISO_SALIDA_ESPERA_MS = 3000;
+    let avisoSalidaTimer = null;
+
+    // conEspera = true solo en la apertura automática al entrar al portal.
+    // El botón "Versión 4.0 · Aviso salida" lo abre sin espera.
+    function abrirAvisoSalida(conEspera = false) {
       const m = document.getElementById('salidaNoticeModal');
-      if (m) m.classList.add('open');
+      const btn = document.getElementById('salidaNoticeBtn');
+      if (!m) return;
+      m.classList.add('open');
+      if (!btn) return;
+
+      clearInterval(avisoSalidaTimer);
+      if (!conEspera) {
+        btn.disabled = false;
+        btn.textContent = 'Enterado, continuar';
+        return;
+      }
+
+      const fin = Date.now() + AVISO_SALIDA_ESPERA_MS;
+      const tick = () => {
+        const restante = Math.ceil((fin - Date.now()) / 1000);
+        if (restante > 0) {
+          btn.disabled = true;
+          btn.textContent = `Enterado, continuar (${restante})`;
+          return;
+        }
+        clearInterval(avisoSalidaTimer);
+        btn.disabled = false;
+        btn.textContent = 'Enterado, continuar';
+      };
+      tick();
+      avisoSalidaTimer = setInterval(tick, 250);
     }
 
     function cerrarAvisoSalida() {
       const m = document.getElementById('salidaNoticeModal');
+      clearInterval(avisoSalidaTimer);
       if (m) m.classList.remove('open');
       haptic('short');
     }
@@ -2874,14 +2945,8 @@
       crearNieve();
       renderMisRegistros();
 
-      const lastNotice = (() => {
-        try { return localStorage.getItem('pc_notice_seen_v4'); } catch { return null; }
-      })();
-
-      if (!lastNotice) {
-        abrirAvisoSalida();
-        try { localStorage.setItem('pc_notice_seen_v4', '1'); } catch {}
-      }
+      // Aviso de salida en cada apertura del portal. No se guarda nada en el equipo.
+      abrirAvisoSalida(true);
 
       const pinInput = document.getElementById('inputPin');
       if (pinInput) {
