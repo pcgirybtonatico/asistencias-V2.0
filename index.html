@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_step1 = """<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -21,11 +21,13 @@
 
   <style>
     :root {
+      /* Paleta Navideña · Bosque nocturno + Oro */
       --pc-navy-950: #05100a;
       --pc-navy-900: #0B2818;
       --pc-navy-800: #123a24;
       --pc-navy-700: #1a5133;
 
+      /* Acentos dorados */
       --pc-orange-600: #B8860B;
       --pc-orange-500: #D4AF37;
       --pc-orange-100: #FEF3C7;
@@ -47,6 +49,7 @@
       --pc-text-muted: #475569;
       --pc-text-soft: #475569;
 
+      /* Turnos */
       --pc-red-start: #991B1B;
       --pc-red-end: #DC2626;
       --pc-blue-start: #1E3A8A;
@@ -374,6 +377,8 @@
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .pill-festive {
@@ -995,6 +1000,84 @@
     }
 
     /* ============================================================
+       AVISO INICIAL: NO OLVIDAR MARCAR SALIDA
+    ============================================================ */
+    .salida-notice-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 16, 10, 0.74);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .salida-notice-backdrop.open {
+      display: flex;
+    }
+    .salida-notice-card {
+      width: 100%;
+      max-width: 410px;
+      background: #FFFFFF;
+      color: var(--pc-text-main);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(212, 175, 55, 0.45);
+    }
+    .salida-notice-header {
+      background: linear-gradient(135deg, #7F1D1D, #C81E1E);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--pc-gold);
+    }
+    .salida-notice-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .salida-notice-body {
+      padding: 18px;
+      font-size: 12.8px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .salida-notice-alert {
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+      border-left: 4px solid #C81E1E;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin: 10px 0 12px;
+      color: #7F1D1D;
+      font-size: 12.2px;
+      font-weight: 600;
+    }
+    .salida-notice-sub {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--pc-text-muted);
+    }
+    .salida-notice-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--pc-navy-900), var(--pc-navy-700));
+      cursor: pointer;
+    }
+    .salida-notice-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* ============================================================
        MODAL DE REGISTRO (MÍN. 5s, BLOQUEADO HASTA CONFIRMAR)
     ============================================================ */
     .reg-modal-backdrop {
@@ -1263,12 +1346,12 @@
             <span>¡Feliz Navidad!</span>
           </span>
 
-          <span class="pill-version">
+          <button type="button" class="pill-version" onclick="abrirAvisoSalida()" title="Ver recordatorio sobre marcar salida">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
             </svg>
-            <span>Versión 3.0</span>
-          </span>
+            <span>Versión 3.0 · Aviso salida</span>
+          </button>
 
           <div class="pill-clock" aria-live="off">
             <span class="live-dot" aria-hidden="true"></span>
@@ -1420,7 +1503,7 @@
 
         <div class="aviso-gps" id="avisoPin">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>El registro es personal e intransferible. Al enviar, debes permitir el acceso a tu ubicación GPS. Tu PIN se limpia automáticamente tras 2 min de inactividad.</span>
+          <span>El registro es personal e intransferible. Al enviar, el sistema promedia la mejor señal GPS durante unos segundos. Tu PIN se limpia automáticamente tras 2 min de inactividad.</span>
         </div>
 
         <label class="check-card" for="chkFirma">
@@ -1476,6 +1559,29 @@
     </div>
   </main>
 
+  <!-- Aviso emergente al abrir: NO OLVIDAR MARCAR SALIDA -->
+  <div
+    class="salida-notice-backdrop"
+    id="salidaNoticeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="salidaNoticeTitle"
+  >
+    <div class="salida-notice-card">
+      <div class="salida-notice-header">
+        <h2 class="salida-notice-title" id="salidaNoticeTitle">Recordatorio Operativo · Registro de Salida</h2>
+      </div>
+      <div class="salida-notice-body">
+        <p style="margin:0;">Al concluir tu guardia (48x48) o jornada administrativa (Lun a Vie, 09:00 a 15:00 hrs), <strong>no olvides registrar tu SALIDA</strong>.</p>
+        <div class="salida-notice-alert">
+          Omitir la salida genera incidencias en el pase de lista, altera el cómputo de horas y puede derivar en medidas administrativas. Si un turno previo excede su tiempo sin salida, el sistema lo marcará como cierre automático para no detener la operación.
+        </div>
+        <p class="salida-notice-sub">Procura estar en un lugar con buena señal y esperar a que termine la confirmación en pantalla antes de cerrar.</p>
+        <button type="button" class="salida-notice-btn" onclick="cerrarAvisoSalida()">Enterado, continuar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de confirmación / proceso de registro (mín. 5s) -->
   <div
     class="reg-modal-backdrop"
@@ -1514,7 +1620,6 @@
     </div>
   </div>
 
-
   <noscript>
     <div style="max-width:480px;margin:16px auto;padding:14px;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;border-radius:12px;font-family:sans-serif;font-size:13px;text-align:center;">
       Este sistema requiere JavaScript habilitado para funcionar correctamente.
@@ -1537,6 +1642,7 @@
     const LAST_SUBMIT_KEY = 'pc_last_submit_v3';
     const PIN_IDLE_CLEAR_MS = 2 * 60 * 1000;
     const MIN_MODAL_DURATION_MS = 5000;
+    const GPS_SAMPLE_WINDOW_MS = 4500;
 
     let catalogo = { Rojo: [], Azul: [], Administrativo: [] };
     let turnoActual = '';
@@ -1551,6 +1657,16 @@
     let regModalCanClose = false;
     let regAutoCloseTimer = null;
     let regProgressRaf = null;
+
+    function abrirAvisoSalida() {
+      const m = document.getElementById('salidaNoticeModal');
+      if (m) m.classList.add('open');
+    }
+
+    function cerrarAvisoSalida() {
+      const m = document.getElementById('salidaNoticeModal');
+      if (m) m.classList.remove('open');
+    }
 
     function crearNieve() {
       const container = document.getElementById('snow');
@@ -1922,7 +2038,7 @@
       setRegModalIcon('loading');
 
       title.textContent = tipo === 'SALIDA' ? 'Registrando salida' : 'Registrando entrada';
-      step.textContent = 'Obteniendo ubicación GPS...';
+      step.textContent = 'Muestreando señal GPS para mayor precisión...';
       sub.textContent = 'Espera al menos 5 segundos y no cierres esta ventana.';
       label.textContent = 'Progreso mínimo (5s)';
       fill.style.width = '0%';
@@ -2031,17 +2147,69 @@
       if (backdrop) backdrop.classList.remove('open');
     }
 
-    function posicionGPSPromesa(highAccuracy, timeoutMs) {
+    function formatearCoordenadas(pos) {
+      const lat = Number(pos.coords.latitude).toFixed(6);
+      const lng = Number(pos.coords.longitude).toFixed(6);
+      const acc = Number.isFinite(pos.coords.accuracy) ? Math.round(pos.coords.accuracy) : null;
+      return acc !== null ? `${lat},${lng} (±${acc} m)` : `${lat},${lng}`;
+    }
+
+    function muestrearGPS(highAccuracy, sampleWindowMs, hardTimeoutMs) {
       return new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(
+        let bestSample = null;
+        let settled = false;
+        let watchId = null;
+
+        const finishSuccess = () => {
+          if (settled) return;
+          settled = true;
+          if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+          clearTimeout(sampleTimer);
+          clearTimeout(hardTimer);
+          if (bestSample) resolve(bestSample);
+          else reject(new Error('No se obtuvo lectura GPS'));
+        };
+
+        const finishError = (err) => {
+          if (settled) return;
+          if (bestSample && err && err.code !== 1) {
+            finishSuccess();
+            return;
+          }
+          settled = true;
+          if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+          clearTimeout(sampleTimer);
+          clearTimeout(hardTimer);
+          reject(err);
+        };
+
+        const sampleTimer = setTimeout(() => {
+          if (bestSample) finishSuccess();
+        }, sampleWindowMs);
+
+        const hardTimer = setTimeout(() => {
+          finishError(new Error('Tiempo de espera agotado al obtener tu ubicación GPS.'));
+        }, hardTimeoutMs);
+
+        watchId = navigator.geolocation.watchPosition(
           pos => {
-            const lat = Number(pos.coords.latitude).toFixed(6);
-            const lng = Number(pos.coords.longitude).toFixed(6);
-            resolve(`${lat},${lng}`);
+            const acc = Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : 9999;
+            if (!bestSample || acc < bestSample.acc) {
+              bestSample = { pos, acc };
+            }
+            actualizarEtapaRegistro(
+              'Refinando señal GPS...',
+              `Precisión actual: ±${Math.round(bestSample.acc)} m`
+            );
+            if (acc <= 15 && performance.now() - tStart >= 1800) {
+              finishSuccess();
+            }
           },
-          err => reject(err),
-          { enableHighAccuracy: highAccuracy, timeout: timeoutMs, maximumAge: 0 }
+          err => finishError(err),
+          { enableHighAccuracy: highAccuracy, timeout: hardTimeoutMs, maximumAge: 0 }
         );
+
+        const tStart = performance.now();
       });
     }
 
@@ -2051,15 +2219,17 @@
       }
 
       try {
-        return await posicionGPSPromesa(true, 7500);
+        const bestHigh = await muestrearGPS(true, GPS_SAMPLE_WINDOW_MS, 11000);
+        return formatearCoordenadas(bestHigh.pos);
       } catch (errAlta) {
         if (errAlta && errAlta.code === 1) {
           throw new Error('Debes permitir el acceso a tu ubicación GPS para registrar asistencia.');
         }
 
-        actualizarEtapaRegistro('Reintentando ubicación GPS...', 'Ajustando señal de ubicación en tu dispositivo.');
+        actualizarEtapaRegistro('Reintentando ubicación GPS...', 'Probando con señal de ubicación aproximada.');
         try {
-          return await posicionGPSPromesa(false, 8000);
+          const bestLow = await muestrearGPS(false, 2500, 8000);
+          return formatearCoordenadas(bestLow.pos);
         } catch (errBaja) {
           if (errBaja && errBaja.code === 1) {
             throw new Error('Debes permitir el acceso a tu ubicación GPS para registrar asistencia.');
@@ -2247,6 +2417,7 @@
       initialized = true;
 
       crearNieve();
+      abrirAvisoSalida();
 
       const pinInput = document.getElementById('inputPin');
       if (pinInput) {
@@ -2272,6 +2443,8 @@
     window.togglePinVisibility = togglePinVisibility;
     window.cargarPersonal = cargarPersonal;
     window.cerrarModalRegistro = cerrarModalRegistro;
+    window.abrirAvisoSalida = abrirAvisoSalida;
+    window.cerrarAvisoSalida = cerrarAvisoSalida;
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp, { once: true });
@@ -2281,3 +2454,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index_7.html", "w", encoding="utf-8") as f:
+    f.write(html_step1)
+
+print("Paso 1 completado: index_7.html generado.")
