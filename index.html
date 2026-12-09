@@ -1,4 +1,4 @@
-html_step1 = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -2334,7 +2334,8 @@ html_step1 = """<!DOCTYPE html>
           clearFailedAttempts(nombre);
           recordRecentSubmit(submitKey);
         } else {
-          recordFailedAttempt(nombre);
+          // Sólo cuenta como fallo de PIN lo que el servidor marque explícitamente
+          if (data.codigo === 'PIN_INCORRECTO') recordFailedAttempt(nombre);
           finalizarModalRegistro(false, mensaje, false);
           mostrarEstadoConIcono(mensaje, 'error');
           const rl = checkRateLimit(nombre);
@@ -2454,9 +2455,3 @@ html_step1 = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index_7.html", "w", encoding="utf-8") as f:
-    f.write(html_step1)
-
-print("Paso 1 completado: index_7.html generado.")
